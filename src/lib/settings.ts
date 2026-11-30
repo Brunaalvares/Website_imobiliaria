@@ -15,9 +15,9 @@ const FALLBACK = {
   creci: "",
   footerText:
     "Experiência, confiança e conhecimento de mercado para orientar cada decisão imobiliária.",
-  heroHeadline: "Seu próximo imóvel começa com uma boa escolha.",
+  heroHeadline: "Imóveis para comprar em São Luís com quem entende o mercado.",
   heroSubheadline:
-    "Encontre imóveis selecionados em todo o Brasil com a orientação de quem conhece o mercado imobiliário há mais de 30 anos.",
+    "Corretor de imóveis em São Luís (MA). Encontre apartamentos, casas e oportunidades selecionadas com a orientação de Marcelo Alvares, conselheiro do CRECI-MA.",
   heroImageUrl: null as string | null,
   analyticsId: "",
   smtpHost: "",
@@ -28,12 +28,29 @@ const FALLBACK = {
   updatedAt: new Date(),
 };
 
+const SEO_HERO = {
+  heroHeadline: FALLBACK.heroHeadline,
+  heroSubheadline: FALLBACK.heroSubheadline,
+} as const;
+
 export async function getSiteSettings() {
   try {
     let settings = await prisma.siteSettings.findUnique({ where: { id: "default" } });
     if (!settings) {
       settings = await prisma.siteSettings.create({ data: { id: "default" } });
     }
+
+    // Migra copy antiga ("todo o Brasil") para SEO focado em São Luís
+    const needsSeoCopy =
+      settings.heroSubheadline.includes("todo o Brasil") ||
+      settings.heroHeadline === "Seu próximo imóvel começa com uma boa escolha.";
+    if (needsSeoCopy) {
+      settings = await prisma.siteSettings.update({
+        where: { id: "default" },
+        data: SEO_HERO,
+      });
+    }
+
     return settings;
   } catch (error) {
     console.error("[getSiteSettings] database error:", error);

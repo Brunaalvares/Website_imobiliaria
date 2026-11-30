@@ -9,9 +9,11 @@ import { getSiteSettings } from "@/lib/settings";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: "Sobre Marcelo Alvares",
+  title: "Corretor de Imóveis em São Luís — Sobre",
   description:
-    "Economista e especialista no mercado imobiliário, conselheiro do CRECI-MA, com mais de 30 anos de experiência em todo o Brasil.",
+    "Conheça Marcelo Alvares, corretor de imóveis em São Luís (MA), economista e conselheiro do CRECI-MA, com mais de 30 anos de experiência no mercado imobiliário.",
+  keywords: ["corretor de imóveis São Luís", "corretores em São Luís", "CRECI-MA", "Marcelo Alvares"],
+  alternates: { canonical: "/sobre" },
 };
 
 export default async function SobrePage() {
@@ -47,17 +49,18 @@ export default async function SobrePage() {
               Trajetória
             </p>
             <h1 className="mt-3 text-4xl font-bold tracking-tight text-navy md:text-5xl">
-              Mais de 30 anos conectando pessoas a grandes oportunidades.
+              Corretor de imóveis em São Luís com mais de 30 anos de experiência.
             </h1>
             <p className="mt-5 text-lg text-gray-muted">
-              Experiência, confiança e conhecimento de mercado para orientar cada decisão imobiliária.
+              Experiência, confiança e conhecimento de mercado para orientar cada decisão imobiliária em
+              São Luís (MA).
             </p>
           </div>
           <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-white shadow-[var(--shadow)]">
             {settings.photoUrl ? (
               <Image
                 src={settings.photoUrl}
-                alt="Marcelo Alvares"
+                alt="Marcelo Alvares, corretor de imóveis em São Luís"
                 fill
                 className="object-cover"
                 sizes="(max-width:1024px) 100vw, 50vw"

@@ -6,9 +6,11 @@ import { whatsappUrl } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: "Contato",
+  title: "Fale com o corretor em São Luís",
   description:
-    "Fale com Marcelo Alvares para comprar, vender, alugar ou investir em imóveis em todo o Brasil.",
+    "Entre em contato com Marcelo Alvares, corretor de imóveis em São Luís, para comprar, vender, alugar ou investir com atendimento personalizado.",
+  keywords: ["corretores em São Luís", "contato corretor São Luís", "Marcelo Alvares WhatsApp"],
+  alternates: { canonical: "/contato" },
 };
 
 export default async function ContatoPage() {
@@ -19,11 +21,11 @@ export default async function ContatoPage() {
       <div className="container-site grid gap-10 lg:grid-cols-2">
         <div>
           <h1 className="text-4xl font-bold tracking-tight text-navy md:text-5xl">
-            Vamos conversar sobre seu próximo imóvel?
+            Fale com o corretor de imóveis em São Luís
           </h1>
           <p className="mt-5 text-lg text-gray-muted">
-            Seja para comprar, vender, alugar ou investir, conte com um atendimento personalizado para
-            encontrar a melhor oportunidade.
+            Seja para comprar, vender, alugar ou investir em São Luís, conte com atendimento personalizado
+            para encontrar a melhor oportunidade.
           </p>
 
           <div className="mt-10 space-y-4 rounded-2xl border border-gray-light bg-ice p-6 text-sm">

@@ -8,12 +8,12 @@ import { Button } from "@/components/ui/Button";
 import Link from "next/link";
 
 const QUICK_FILTERS = [
-  { label: "Todos os imóveis", href: "/imoveis" },
-  { label: "Apartamentos", href: "/imoveis?type=apartamento" },
-  { label: "Casas", href: "/imoveis?type=casa" },
-  { label: "Coberturas", href: "/imoveis?type=cobertura" },
-  { label: "Lançamentos", href: "/imoveis?novo=1" },
-  { label: "Imóveis para alugar", href: "/imoveis?purpose=locacao" },
+  { label: "Imóveis em São Luís", href: "/imoveis?city=São Luís" },
+  { label: "Para comprar", href: "/imoveis?purpose=venda&city=São Luís" },
+  { label: "Apartamentos", href: "/imoveis?type=apartamento&city=São Luís" },
+  { label: "Casas", href: "/imoveis?type=casa&city=São Luís" },
+  { label: "Coberturas", href: "/imoveis?type=cobertura&city=São Luís" },
+  { label: "Para alugar", href: "/imoveis?purpose=locacao&city=São Luís" },
 ];
 
 export function HeroSearch({
@@ -44,7 +44,7 @@ export function HeroSearch({
       <div className="container-site relative section-pad pt-16 md:pt-24">
         <div className="mx-auto max-w-4xl text-center fade-up">
           <p className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-gray-muted">
-            Marcelo Alvares · Imóveis em todo o Brasil
+            Marcelo Alvares · Imóveis em São Luís
           </p>
           <h1 className="text-4xl font-bold leading-[1.1] tracking-tight text-navy md:text-5xl lg:text-6xl">
             {headline}

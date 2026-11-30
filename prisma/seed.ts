@@ -14,23 +14,23 @@ async function main() {
     update: {
       brandName: "Marcelo Alvares",
       logoUrl: "/brand/logo-marcelo-alvares.webp",
-      heroHeadline: "Seu próximo imóvel começa com uma boa escolha.",
+      heroHeadline: "Imóveis para comprar em São Luís com quem entende o mercado.",
       heroSubheadline:
-        "Encontre imóveis selecionados em todo o Brasil com a orientação de quem conhece o mercado imobiliário há mais de 30 anos.",
+        "Corretor de imóveis em São Luís (MA). Encontre apartamentos, casas e oportunidades selecionadas com a orientação de Marcelo Alvares, conselheiro do CRECI-MA.",
       footerText:
-        "Experiência, confiança e conhecimento de mercado para orientar cada decisão imobiliária.",
+        "Experiência, confiança e conhecimento de mercado para orientar cada decisão imobiliária em São Luís.",
     },
     create: {
       id: "default",
       brandName: "Marcelo Alvares",
       logoUrl: "/brand/logo-marcelo-alvares.webp",
       institutionalText:
-        "Marcelo Alvares é economista e especialista no mercado imobiliário, com mais de 30 anos de experiência na realização de negócios que conectam pessoas às melhores oportunidades de compra, venda, locação e investimento. Conselheiro do CRECI-MA, une conhecimento de mercado, visão estratégica e atendimento personalizado para proporcionar negociações seguras e decisões patrimoniais inteligentes.",
+        "Marcelo Alvares é economista e especialista no mercado imobiliário em São Luís (MA), com mais de 30 anos de experiência na realização de negócios que conectam pessoas às melhores oportunidades de compra, venda, locação e investimento. Conselheiro do CRECI-MA, une conhecimento de mercado, visão estratégica e atendimento personalizado para proporcionar negociações seguras e decisões patrimoniais inteligentes.",
       footerText:
-        "Experiência, confiança e conhecimento de mercado para orientar cada decisão imobiliária.",
-      heroHeadline: "Seu próximo imóvel começa com uma boa escolha.",
+        "Experiência, confiança e conhecimento de mercado para orientar cada decisão imobiliária em São Luís.",
+      heroHeadline: "Imóveis para comprar em São Luís com quem entende o mercado.",
       heroSubheadline:
-        "Encontre imóveis selecionados em todo o Brasil com a orientação de quem conhece o mercado imobiliário há mais de 30 anos.",
+        "Corretor de imóveis em São Luís (MA). Encontre apartamentos, casas e oportunidades selecionadas com a orientação de Marcelo Alvares, conselheiro do CRECI-MA.",
       whatsapp: "",
       phone: "",
       email: "",
