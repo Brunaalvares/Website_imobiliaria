@@ -8,9 +8,10 @@ import { formatDate } from "@/lib/utils";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Blog Imobiliário",
+  title: "Blog imobiliário de São Luís",
   description:
-    "Artigos sobre compra, aluguel, financiamento, investimentos e mercado imobiliário.",
+    "Artigos sobre compra de imóveis em São Luís, bairros, financiamento, investimentos e dicas do mercado imobiliário no Maranhão.",
+  alternates: { canonical: "/blog" },
 };
 
 export default async function BlogPage({

@@ -100,7 +100,7 @@ export function Footer({
 
       <div className="border-t border-gray-light">
         <div className="container-site flex items-center justify-between py-4 text-xs text-gray-muted">
-          <span>Imóveis selecionados em todo o Brasil</span>
+          <span>Corretor de imóveis em São Luís · CRECI-MA</span>
           <Link href="/admin/login" className="hover:text-navy">
             Área Administrativa
           </Link>

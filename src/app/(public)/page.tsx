@@ -1,8 +1,10 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { HeroSearch } from "@/components/home/HeroSearch";
 import { TestimonialsCarousel } from "@/components/home/TestimonialsCarousel";
 import { PropertyCard } from "@/components/property/PropertyCard";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 import { getMostLikedProperties, getPublishedCities } from "@/lib/properties";
@@ -10,9 +12,29 @@ import { getSiteSettings } from "@/lib/settings";
 import { prisma } from "@/lib/prisma";
 import { publicBlogWhere } from "@/lib/blog-publish";
 import { formatDate } from "@/lib/utils";
-
+import {
+  HOME_FAQS,
+  SEO,
+  faqJsonLd,
+  realEstateAgentJsonLd,
+  websiteJsonLd,
+} from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: { absolute: SEO.titleDefault },
+  description: SEO.descriptionDefault,
+  keywords: [...SEO.keywords],
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: SEO.titleDefault,
+    description: SEO.descriptionDefault,
+    url: "/",
+    type: "website",
+  },
+};
+
 export default async function HomePage() {
   const settings = await getSiteSettings();
 
@@ -61,6 +83,10 @@ export default async function HomePage() {
 
   return (
     <>
+      <JsonLd data={realEstateAgentJsonLd(settings)} />
+      <JsonLd data={websiteJsonLd()} />
+      <JsonLd data={faqJsonLd([...HOME_FAQS])} />
+
       <HeroSearch
         headline={settings.heroHeadline}
         subheadline={settings.heroSubheadline}
@@ -70,8 +96,8 @@ export default async function HomePage() {
       <section className="section-pad">
         <div className="container-site">
           <SectionHeading
-            title="Os imóveis que mais despertam interesse"
-            subtitle="Explore os imóveis mais curtidos pelos visitantes e descubra oportunidades selecionadas em todo o Brasil."
+            title="Imóveis em São Luís que mais despertam interesse"
+            subtitle="Explore oportunidades selecionadas para comprar ou alugar em São Luís, com orientação especializada de Marcelo Alvares."
           />
           {liked.length ? (
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -85,8 +111,8 @@ export default async function HomePage() {
             </p>
           )}
           <div className="mt-10 text-center">
-            <Button href="/imoveis" size="lg">
-              Ver todos os imóveis
+            <Button href="/imoveis?city=São Luís" size="lg">
+              Ver imóveis em São Luís
             </Button>
           </div>
         </div>
@@ -96,7 +122,7 @@ export default async function HomePage() {
         <div className="container-site">
           <SectionHeading
             title="A confiança de quem já fez um bom negócio"
-            subtitle="Depoimentos reais de clientes que confiaram na orientação de Marcelo Alvares."
+            subtitle="Depoimentos reais de clientes que confiaram na orientação de Marcelo Alvares em São Luís."
           />
           {homeTestimonials.length > 0 ? (
             <>
@@ -121,7 +147,7 @@ export default async function HomePage() {
             {settings.photoUrl ? (
               <Image
                 src={settings.photoUrl}
-                alt="Marcelo Alvares"
+                alt="Marcelo Alvares, corretor de imóveis em São Luís"
                 fill
                 className="object-cover"
                 sizes="(max-width:1024px) 100vw, 50vw"
@@ -131,20 +157,22 @@ export default async function HomePage() {
                 <div>
                   <p className="text-sm uppercase tracking-[0.2em] text-white/70">Fotografia profissional</p>
                   <p className="mt-3 text-3xl font-bold">Marcelo Alvares</p>
-                  <p className="mt-2 text-sm text-white/70">Adicione a foto no painel administrativo</p>
+                  <p className="mt-2 text-sm text-white/70">Corretor de imóveis em São Luís</p>
                 </div>
               </div>
             )}
           </div>
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-gray-muted">Sobre</p>
+            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-gray-muted">
+              Corretor em São Luís
+            </p>
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy md:text-4xl">
-              Experiência que transforma decisões em bons negócios.
+              Experiência que transforma decisões em bons negócios em São Luís.
             </h2>
             <p className="mt-5 text-base leading-relaxed text-gray-muted md:text-lg">
               Com mais de 30 anos de atuação no mercado imobiliário, Marcelo Alvares combina conhecimento
-              econômico, visão estratégica e atendimento personalizado para orientar decisões de compra,
-              venda, locação e investimento.
+              econômico, visão estratégica e atendimento personalizado para orientar a compra, venda,
+              locação e investimento de imóveis em São Luís (MA).
             </p>
             <Button href="/sobre" className="mt-8" size="lg">
               Conheça Marcelo Alvares
@@ -153,11 +181,35 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <section className="section-pad bg-ice" aria-labelledby="faq-sao-luis-title">
+        <div className="container-site max-w-3xl">
+          <div id="faq-sao-luis-title">
+            <SectionHeading
+              title="Perguntas frequentes sobre imóveis em São Luís"
+              subtitle="Respostas rápidas para quem busca corretor e imóveis para comprar em São Luís."
+            />
+          </div>
+          <div className="space-y-4">
+            {HOME_FAQS.map((item) => (
+              <details
+                key={item.question}
+                className="group rounded-2xl border border-gray-light bg-white p-5 open:shadow-[var(--shadow)]"
+              >
+                <summary className="cursor-pointer list-none text-lg font-semibold text-navy marker:content-none">
+                  {item.question}
+                </summary>
+                <p className="mt-3 text-sm leading-relaxed text-gray-muted md:text-base">{item.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="section-pad">
         <div className="container-site">
           <SectionHeading
             title="Informação para decisões inteligentes"
-            subtitle="Artigos sobre o mercado imobiliário, bairros, investimentos e dicas para compradores."
+            subtitle="Artigos sobre o mercado imobiliário de São Luís, bairros, investimentos e dicas para compradores."
           />
           {posts.length ? (
             <div className="grid gap-6 md:grid-cols-3">
@@ -207,10 +259,12 @@ export default async function HomePage() {
 
       <section className="section-pad bg-[linear-gradient(135deg,#102A43,#071D34)] text-white">
         <div className="container-site max-w-3xl text-center">
-          <h2 className="text-3xl font-bold md:text-4xl">O imóvel ideal merece uma busca personalizada.</h2>
+          <h2 className="text-3xl font-bold md:text-4xl">
+            Procurando corretor ou imóveis para comprar em São Luís?
+          </h2>
           <p className="mt-4 text-white/80">
             Conte com a experiência de Marcelo Alvares para encontrar oportunidades alinhadas ao seu estilo
-            de vida e aos seus objetivos.
+            de vida e aos seus objetivos em São Luís.
           </p>
           <div className="mt-8">
             <Button

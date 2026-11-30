@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
+import { SEO } from "@/lib/seo";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -11,15 +12,29 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"),
   title: {
-    default: "Marcelo Alvares | Imóveis em todo o Brasil",
-    template: "%s | Marcelo Alvares",
+    default: SEO.titleDefault,
+    template: "%s | Marcelo Alvares · São Luís",
   },
-  description:
-    "Imóveis residenciais de médio e alto padrão em todo o Brasil. Orientação especializada de Marcelo Alvares, economista e especialista no mercado imobiliário.",
+  description: SEO.descriptionDefault,
+  keywords: [...SEO.keywords],
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     type: "website",
     locale: "pt_BR",
-    siteName: "Marcelo Alvares",
+    siteName: "Marcelo Alvares · Imóveis em São Luís",
+    title: SEO.titleDefault,
+    description: SEO.descriptionDefault,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SEO.titleDefault,
+    description: SEO.descriptionDefault,
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 

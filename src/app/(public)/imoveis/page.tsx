@@ -2,15 +2,29 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { PropertyCard } from "@/components/property/PropertyCard";
 import { PropertyFilters } from "@/components/property/PropertyFilters";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Button } from "@/components/ui/Button";
 import { getPublishedCities, searchProperties } from "@/lib/properties";
+import { breadcrumbJsonLd } from "@/lib/seo";
 
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: "Imóveis",
+  title: "Imóveis para comprar e alugar em São Luís",
   description:
-    "Encontre apartamentos, casas e coberturas de médio e alto padrão em cidades de todo o Brasil, com orientação especializada.",
+    "Apartamentos, casas e coberturas à venda e para alugar em São Luís (MA). Busca com filtros por bairro, preço e tipo — orientação de Marcelo Alvares, corretor CRECI-MA.",
+  keywords: [
+    "imóveis para comprar em São Luís",
+    "apartamentos à venda São Luís",
+    "casas São Luís",
+    "aluguel São Luís",
+  ],
+  alternates: { canonical: "/imoveis" },
+  openGraph: {
+    title: "Imóveis em São Luís | Marcelo Alvares",
+    description:
+      "Encontre imóveis para comprar ou alugar em São Luís com orientação especializada.",
+  },
 };
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
@@ -65,14 +79,20 @@ export default async function ImoveisPage({ searchParams }: { searchParams: Sear
 
   return (
     <div className="section-pad">
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Imóveis em São Luís", path: "/imoveis" },
+        ])}
+      />
       <div className="container-site">
         <div className="mb-10 max-w-3xl">
           <h1 className="text-4xl font-bold tracking-tight text-navy md:text-5xl">
-            Encontre seu próximo imóvel
+            Imóveis para comprar e alugar em São Luís
           </h1>
           <p className="mt-4 text-lg text-gray-muted">
-            Explore oportunidades de compra, venda e locação com informações completas para fazer a
-            escolha certa.
+            Explore apartamentos, casas e coberturas em São Luís (MA) com informações completas para
+            comprar ou alugar com segurança e orientação especializada.
           </p>
         </div>
 
