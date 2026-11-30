@@ -6,26 +6,10 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { Button } from "@/components/ui/Button";
 import { getPublishedCities, searchProperties } from "@/lib/properties";
 import { breadcrumbJsonLd } from "@/lib/seo";
-
+import { imoveisListingSeo } from "@/lib/imoveis-seo";
+import { PROPERTY_TYPES, PURPOSES } from "@/lib/constants";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = {
-  title: "Imóveis para comprar e alugar em São Luís",
-  description:
-    "Apartamentos, casas e coberturas à venda e para alugar em São Luís (MA). Busca com filtros por bairro, preço e tipo — orientação de Marcelo Alvares, corretor CRECI-MA.",
-  keywords: [
-    "imóveis para comprar em São Luís",
-    "apartamentos à venda São Luís",
-    "casas São Luís",
-    "aluguel São Luís",
-  ],
-  alternates: { canonical: "/imoveis" },
-  openGraph: {
-    title: "Imóveis em São Luís | Marcelo Alvares",
-    description:
-      "Encontre imóveis para comprar ou alugar em São Luís com orientação especializada.",
-  },
-};
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
@@ -33,6 +17,18 @@ function num(v?: string | string[]) {
   if (!v || Array.isArray(v)) return undefined;
   const n = Number(v);
   return Number.isFinite(n) ? n : undefined;
+}
+
+function first(v?: string | string[]) {
+  return typeof v === "string" && v.trim() ? v.trim() : undefined;
+}
+
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: SearchParams;
+}): Promise<Metadata> {
+  return imoveisListingSeo(await searchParams);
 }
 
 export default async function ImoveisPage({ searchParams }: { searchParams: SearchParams }) {
@@ -44,13 +40,26 @@ export default async function ImoveisPage({ searchParams }: { searchParams: Sear
       ? [sp.amenities]
       : [];
 
+  const purpose = first(sp.purpose);
+  const type = first(sp.type);
+  const city = first(sp.city) || "São Luís";
+  const neighborhood = first(sp.neighborhood);
+  const purposeLabel = PURPOSES.find((p) => p.value === purpose)?.label;
+  const typeLabel = PROPERTY_TYPES.find((t) => t.value === type)?.label;
+
+  const headingParts = [
+    typeLabel ? `${typeLabel}s` : "Imóveis",
+    purpose === "venda" ? "à venda" : purpose === "locacao" ? "para alugar" : "para comprar e alugar",
+    neighborhood ? `em ${neighborhood}` : `em ${city}`,
+  ];
+
   const [result, cities] = await Promise.all([
     searchProperties({
-      q: typeof sp.q === "string" ? sp.q : undefined,
-      purpose: typeof sp.purpose === "string" ? sp.purpose : undefined,
-      type: typeof sp.type === "string" ? sp.type : undefined,
-      city: typeof sp.city === "string" ? sp.city : undefined,
-      neighborhood: typeof sp.neighborhood === "string" ? sp.neighborhood : undefined,
+      q: first(sp.q),
+      purpose,
+      type,
+      city: first(sp.city),
+      neighborhood,
       minPrice: num(sp.minPrice),
       maxPrice: num(sp.maxPrice),
       minArea: num(sp.minArea),
@@ -59,11 +68,11 @@ export default async function ImoveisPage({ searchParams }: { searchParams: Sear
       suites: num(sp.suites),
       bathrooms: num(sp.bathrooms),
       parking: num(sp.parking),
-      furnished: sp.furnished === "1",
-      seaView: sp.seaView === "1",
-      isNew: sp.novo === "1",
+      furnished: first(sp.furnished) === "1",
+      seaView: first(sp.seaView) === "1",
+      isNew: first(sp.novo) === "1",
       amenities,
-      sort: typeof sp.sort === "string" ? sp.sort : "recentes",
+      sort: first(sp.sort) || "recentes",
       page,
       pageSize: 12,
     }),
@@ -88,11 +97,14 @@ export default async function ImoveisPage({ searchParams }: { searchParams: Sear
       <div className="container-site">
         <div className="mb-10 max-w-3xl">
           <h1 className="text-4xl font-bold tracking-tight text-navy md:text-5xl">
-            Imóveis para comprar e alugar em São Luís
+            {headingParts.join(" ")}
           </h1>
           <p className="mt-4 text-lg text-gray-muted">
-            Explore apartamentos, casas e coberturas em São Luís (MA) com informações completas para
-            comprar ou alugar com segurança e orientação especializada.
+            {purposeLabel || typeLabel
+              ? `Resultados${typeLabel ? ` de ${typeLabel.toLowerCase()}s` : ""}${
+                  purposeLabel ? ` para ${purposeLabel.toLowerCase()}` : ""
+                } em ${neighborhood || city}, com orientação de Marcelo Alvares.`
+              : "Explore apartamentos, casas e coberturas em São Luís (MA) com informações completas para comprar ou alugar com segurança e orientação especializada."}
           </p>
         </div>
 
@@ -127,11 +139,13 @@ export default async function ImoveisPage({ searchParams }: { searchParams: Sear
               <div className="mt-10 flex justify-center gap-2">
                 {Array.from({ length: result.totalPages }, (_, i) => i + 1).map((p) => {
                   const q = new URLSearchParams(params);
-                  q.set("page", String(p));
+                  if (p <= 1) q.delete("page");
+                  else q.set("page", String(p));
+                  const href = q.toString() ? `/imoveis?${q.toString()}` : "/imoveis";
                   return (
                     <Button
                       key={p}
-                      href={`/imoveis?${q.toString()}`}
+                      href={href}
                       variant={p === result.page ? "primary" : "secondary"}
                       size="sm"
                     >

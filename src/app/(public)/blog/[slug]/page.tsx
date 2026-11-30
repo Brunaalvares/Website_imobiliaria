@@ -17,22 +17,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const category = await prisma.blogCategory.findUnique({ where: { slug } });
   if (category?.published) {
-    const count = await prisma.blogPost.count({
-      where: {
-        AND: [publicBlogWhere(), { OR: [{ categoryId: category.id }, { secondaryCategories: { some: { categoryId: category.id } } }] }],
-      },
-    });
-    if (count > 0) {
-      return {
-        title: category.metaTitle || category.name,
-        description: category.metaDescription || category.description || `Artigos sobre ${category.name}`,
-        alternates: { canonical: `/blog/${category.slug}` },
-      };
-    }
+    return {
+      title: category.metaTitle || `${category.name} | Blog imobiliário São Luís`,
+      description:
+        category.metaDescription ||
+        category.description ||
+        `Artigos sobre ${category.name} para quem busca imóveis e orientação imobiliária em São Luís (MA).`,
+      alternates: { canonical: `/blog/${category.slug}` },
+    };
   }
 
   const post = await prisma.blogPost.findUnique({ where: { slug } });
-  if (!post || !isPublicBlogStatus(post.status, post.scheduledAt)) return { title: "Artigo" };
+  if (!post || !isPublicBlogStatus(post.status, post.scheduledAt)) {
+    return { title: "Artigo não encontrado", robots: { index: false, follow: false } };
+  }
   return {
     title: post.metaTitle || post.title,
     description: post.metaDescription || post.excerpt,
@@ -161,16 +159,9 @@ export default async function BlogSlugPage({ params, searchParams }: Props) {
   const page = Math.max(1, Number(pageRaw) || 1);
 
   const category = await prisma.blogCategory.findUnique({ where: { slug } });
+  // Editoria publicada sempre responde 200 (mesmo sem posts), evitando 4XX em URLs antigas
   if (category?.published) {
-    const count = await prisma.blogPost.count({
-      where: {
-        AND: [
-          publicBlogWhere(),
-          { OR: [{ categoryId: category.id }, { secondaryCategories: { some: { categoryId: category.id } } }] },
-        ],
-      },
-    });
-    if (count > 0) return <CategoryPage category={category} page={page} />;
+    return <CategoryPage category={category} page={page} />;
   }
 
   const post = await prisma.blogPost.findUnique({

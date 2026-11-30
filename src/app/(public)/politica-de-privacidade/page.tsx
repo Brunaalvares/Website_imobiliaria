@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Política de Privacidade",
+  description:
+    "Política de Privacidade do site de Marcelo Alvares: como coletamos, usamos e protegemos dados pessoais de contatos e visitas a imóveis em São Luís, em conformidade com a LGPD.",
+  alternates: { canonical: "/politica-de-privacidade" },
+  robots: { index: true, follow: true },
 };
 
 export default function PrivacyPage() {
@@ -28,10 +32,10 @@ export default function PrivacyPage() {
           Não vendemos dados pessoais. O compartilhamento ocorre apenas quando necessário para
           prestação do serviço ou cumprimento de obrigação legal.
         </p>
-        <h2>Seus direitos</h2>
+        <h2>Retenção e direitos</h2>
         <p>
-          Você pode solicitar acesso, correção ou exclusão dos seus dados entrando em contato pelos
-          canais disponibilizados na página de Contato.
+          Você pode solicitar acesso, correção ou exclusão dos seus dados pelo formulário de contato
+          ou pelos canais divulgados no site.
         </p>
       </div>
     </div>

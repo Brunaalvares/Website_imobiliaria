@@ -37,7 +37,7 @@ export default async function BlogPage({
 
   try {
     const where = publicBlogWhere();
-    [categories, total, posts] = await Promise.all([
+    const [allCategories, postCount, listPosts] = await Promise.all([
       prisma.blogCategory.findMany({
         where: { published: true },
         orderBy: [{ order: "asc" }, { name: "asc" }],
@@ -51,6 +51,29 @@ export default async function BlogPage({
         include: { category: true },
       }),
     ]);
+
+    // Só lista editorias com artigos públicos — evita links internos 404
+    const categoriesWithPosts = [];
+    for (const category of allCategories) {
+      const count = await prisma.blogPost.count({
+        where: {
+          AND: [
+            where,
+            {
+              OR: [
+                { categoryId: category.id },
+                { secondaryCategories: { some: { categoryId: category.id } } },
+              ],
+            },
+          ],
+        },
+      });
+      if (count > 0) categoriesWithPosts.push(category);
+    }
+
+    categories = categoriesWithPosts;
+    total = postCount;
+    posts = listPosts;
   } catch (error) {
     console.error("[BlogPage] database error:", error);
   }
@@ -61,9 +84,12 @@ export default async function BlogPage({
     <div className="section-pad">
       <div className="container-site">
         <div className="mb-10 max-w-3xl">
-          <h1 className="text-4xl font-bold tracking-tight text-navy md:text-5xl">Blog</h1>
+          <h1 className="text-4xl font-bold tracking-tight text-navy md:text-5xl">
+            Blog imobiliário de São Luís
+          </h1>
           <p className="mt-4 text-lg text-gray-muted">
-            Informação para decisões inteligentes no mercado imobiliário.
+            Informação para decisões inteligentes sobre compra, aluguel e investimento em imóveis em
+            São Luís (MA).
           </p>
         </div>
 
