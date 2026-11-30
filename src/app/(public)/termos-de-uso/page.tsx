@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Termos de Uso",
+  description:
+    "Termos de Uso do site de Marcelo Alvares: regras de navegação, responsabilidade sobre anúncios de imóveis em São Luís e uso adequado da plataforma.",
+  alternates: { canonical: "/termos-de-uso" },
+  robots: { index: true, follow: true },
 };
 
 export default function TermsPage() {
@@ -27,6 +31,10 @@ export default function TermsPage() {
         <p>
           Textos, imagens e identidade visual do site pertencem a Marcelo Alvares ou a terceiros
           devidamente autorizados.
+        </p>
+        <h2>Contato</h2>
+        <p>
+          Dúvidas sobre estes termos podem ser enviadas pelos canais de contato disponíveis no site.
         </p>
       </div>
     </div>

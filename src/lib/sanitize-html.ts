@@ -49,6 +49,18 @@ const ALLOWED_ATTR: Record<string, string[]> = {
   ],
 };
 
+/** Converte hrefs sem protocolo (ex.: caixanoticias.caixa.gov.br) em https://... */
+function normalizeHref(href: string | undefined) {
+  if (!href) return href;
+  const value = href.trim();
+  if (!value) return value;
+  if (/^(https?:|mailto:|tel:|\/|#)/i.test(value)) return value;
+  if (/^[a-z0-9.-]+\.[a-z]{2,}([/:?]|$)/i.test(value)) {
+    return `https://${value}`;
+  }
+  return value;
+}
+
 export function sanitizeBlogHtml(html: string) {
   return sanitizeHtml(html || "", {
     allowedTags: ALLOWED_TAGS,
@@ -56,7 +68,15 @@ export function sanitizeBlogHtml(html: string) {
     allowedSchemes: ["http", "https", "mailto", "tel", "data"],
     allowProtocolRelative: false,
     transformTags: {
-      a: sanitizeHtml.simpleTransform("a", { rel: "noopener noreferrer" }),
+      a: (tagName, attribs) => ({
+        tagName,
+        attribs: {
+          ...attribs,
+          href: normalizeHref(attribs.href) || attribs.href,
+          rel: "noopener noreferrer",
+          target: attribs.target || "_blank",
+        },
+      }),
     },
   });
 }

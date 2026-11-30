@@ -32,16 +32,29 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const property = await getPropertyBySlug(slug);
-  if (!property || property.status !== "publicado") return { title: "Imóvel" };
+  if (!property || property.status !== "publicado") {
+    return { title: "Imóvel não encontrado", robots: { index: false, follow: false } };
+  }
+  const place =
+    property.neighborhoodName ||
+    property.neighborhood?.name ||
+    property.city ||
+    "São Luís";
+  const title =
+    property.metaTitle ||
+    `${property.title} | ${propertyTypeLabel(property.type)} em ${place} · Cód. ${property.code}`;
+  const description =
+    property.metaDescription ||
+    `${propertyTypeLabel(property.type)} em ${place}, São Luís/MA — ${formatCurrency(property.price, property.purpose)}. Código ${property.code}. Orientação de Marcelo Alvares.`;
   return {
-    title: property.metaTitle || property.title,
-    description:
-      property.metaDescription ||
-      `${propertyTypeLabel(property.type)} em ${property.neighborhoodName || property.neighborhood?.name || property.city || "Brasil"} — ${formatCurrency(property.price, property.purpose)}`,
+    title,
+    description,
+    alternates: { canonical: `/imoveis/${property.slug}` },
     openGraph: {
       title: property.title,
-      description: property.description.slice(0, 160),
+      description: description.slice(0, 160),
       images: property.photos[0]?.url ? [property.photos[0].url] : [],
+      url: `/imoveis/${property.slug}`,
     },
   };
 }
